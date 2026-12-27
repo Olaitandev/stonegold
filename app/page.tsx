@@ -1,7 +1,7 @@
 import Hero from "@/components/Hero";
 import Nav from "@/components/Nav";
 import StonegoldHero from "@/components/stonegold-hero";
-import Image from "next/image";
+import type { ComponentType } from "react";
 import LogoLoop from "@/components/LogoLoop";
 import {
   SiReact,
@@ -14,6 +14,8 @@ import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import LeadEngineer from "@/components/LeadEngineer";
 import Footer from "@/components/Footer";
+
+const Loop = LogoLoop as unknown as ComponentType<Record<string, unknown>>;
 
 const techLogos = [
   {
@@ -73,7 +75,7 @@ export default function Home() {
             innovative solutions.
           </p>
         </div>
-        <LogoLoop
+        <Loop
           logos={techLogos}
           speed={60}
           direction="left"
