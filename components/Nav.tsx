@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 const links = [
@@ -16,10 +16,24 @@ const quoteButton =
 
 function Nav() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const close = () => setOpen(false);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll(); // handles a page that loads already scrolled
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="absolute inset-x-0 top-0 z-50 text-white">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 text-white transition duration-300 ${
+        scrolled || open
+          ? "bg-[#071A2F]/90 shadow-lg backdrop-blur-md"
+          : "bg-transparent"
+      }`}
+    >
       <nav className="flex items-center justify-between px-6 py-4 mx-auto max-w-7xl lg:px-8">
         <Link
           href="/"
@@ -61,7 +75,7 @@ function Nav() {
       {open && (
         <div
           id="mobile-menu"
-          className="flex flex-col gap-1 border-t border-white/10 bg-[#071A2F] px-6 pb-6 pt-3 md:hidden"
+          className="flex flex-col gap-1 px-6 pt-3 pb-6 border-t border-white/10 md:hidden"
         >
           {links.map((link) => (
             <Link
