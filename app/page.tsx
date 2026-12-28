@@ -41,19 +41,24 @@ const techLogos = [
 
 const imageLogos = [
   {
-    src: "/logos/company1.png",
+    src: "/itel.png",
     alt: "Company 1",
     href: "https://company1.com",
   },
   {
-    src: "/logos/company2.png",
+    src: "/taico.webp",
     alt: "Company 2",
     href: "https://company2.com",
   },
   {
-    src: "/logos/company3.png",
+    src: "/tcn.jpeg",
     alt: "Company 3",
     href: "https://company3.com",
+  },
+  {
+    src: "/felicity.webp",
+    alt: "Company 4",
+    href: "https://company4.com",
   },
 ];
 
@@ -76,7 +81,7 @@ export default function Home() {
           </p>
         </div>
         <Loop
-          logos={techLogos}
+          logos={imageLogos}
           speed={60}
           direction="left"
           logoHeight={48}
